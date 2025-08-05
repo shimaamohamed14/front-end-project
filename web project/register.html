@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Form</title>
+</head>
+<body>
+   <!-- <h1>Register</h1> -->
+<div class="hh">
+    <h1>Register</h1>
+<form>
+<input type="text" placeholder="first name" required id="first">
+<input type="text" placeholder="last name" required id="last">
+<input type="text" placeholder="user name" id="username" required>
+<input type="email" placeholder="email" required>
+<input type="password" placeholder="password" id="password" required>
+<button onclick="register()">Register</button>
+</form>
+<a href="login.html">Already have an account? Login here </a>
+</div>
+<script>
+function register() {
+  let username = document.getElementById("username").value;
+  let password = document.getElementById("password").value;
+  let first = document.getElementById("first").value;
+  let last = document.getElementById("last").value;
+   if (username === "" || password === ""||first === ""||last==="") {
+    alert("⚠️اكمل ادخال باقي البيانات ");
+    return; 
+  }
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  users.push({ username, password });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("✅ تم التسجيل بنجاح!");
+}
+</script>
+</body>
+</html>

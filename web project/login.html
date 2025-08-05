@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login">
+        <h2>Login</h2>
+                <form class="form" onsubmit="login(event)">
+                <input type="text" name="name" id="name" placeholder="username" required>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <a href="register.html">New customer? Create your account</a>
+                 <button  onclick="login()" type="submit"> login</button>
+                 
+          </form>
+    </div>
+    <script>
+        function login(event) {
+  event.preventDefault();
+  let username = document.getElementById("name").value;
+  let password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let found = users.find(user => user.username === username && user.password === password);
+  if (found) {
+    alert("🎉 تم تسجيل الدخول!");
+window.location.href = "index.html";
+  } else {
+    alert("❌ بيانات الدخول غير صحيحة");
+  }
+}
+    </script>
+</body>
+</html>
